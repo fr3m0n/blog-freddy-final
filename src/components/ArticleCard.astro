@@ -1,0 +1,15 @@
+---
+import ArticleCard from '../components/ArticleCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+const { entry } = Astro.props;
+const { data, slug } = entry;
+---
+
+<article class="article-card" href={`/blog/${slug}/`}>
+  <div class="article-meta">
+    <span>{new Date(data.date ?? data.id).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+    {data.category && <span>{data.category}</span>}
+  </div>
+  <h2>{data.title}</h2>
+  {data.description && <p>{data.description}</p>}
+</article>

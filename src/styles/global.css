@@ -1,0 +1,141 @@
+:root {
+  --bg: #0b0f19;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #818cf8;
+  --border: #253045;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.header {
+  background: rgba(11, 15, 25, 0.6);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 1rem 0;
+}
+
+.header-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  margin-left: 1.5rem;
+}
+
+.nav-link:hover {
+  color: var(--text);
+}
+
+.home-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 3rem 0;
+}
+
+.article-card {
+  background: #131b2b;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.article-card:hover {
+  border-color: var(--accent);
+}
+
+.article-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.article-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.article-meta {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.article-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+.article-page h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+}
+
+.article-page .content {
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.article-page .content p {
+  margin-bottom: 1.75rem;
+  color: var(--text);
+}
+
+.back-link {
+  color: var(--accent);
+  text-decoration: none;
+  margin-bottom: 2rem;
+  display: inline-block;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem;
+  margin-top: 5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+}

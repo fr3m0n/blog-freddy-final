@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('blog');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+const { data } = entry;
+---
+
+<BaseLayout title={data.title}>
+  <a href="/" class="back-link">← Volver al inicio</a>
+  <article class="article-page">
+    <div class="article-meta">
+      <span>{new Date(data.date ?? data.id).toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+      {data.category && <span>{data.category}</span>}
+    </div>
+    <h1>{data.title}</h1>
+    <div class="content">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

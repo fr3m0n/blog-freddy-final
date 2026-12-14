@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import ArticleCard from '../components/ArticleCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const entries = await getCollection('blog');
+entries.sort((a, b) => {
+  const dateA = new Date(a.data.date ?? a.id).getTime() ?? 0;
+  const dateB = new Date(b.data.date ?? b.id).getTime() ?? 0;
+  return dateB - dateA;
+});
+---
+
+<BaseLayout title="Inicio">
+  <h1 class="home-title">Artículos</h1>
+  {entries.length === 0 ? (
+    <div>No hay artículos publicados aún.</div>
+  ) : (
+    entries.map((entry) => (
+      <ArticleCard entry={entry} />
+    ))
+  )}
+</BaseLayout>
